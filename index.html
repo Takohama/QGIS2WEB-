@@ -29,6 +29,60 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js"></script>
+  <script>
+    const locations = [
+      {
+        name: "Titik Contoh 1",
+        coords: [-2.6815, 111.6225],
+        desc: "Contoh titik lokasi awal. Ganti koordinat dan deskripsi sesuai kebutuhan proyekmu."
+      },
+      {
+        name: "Titik Contoh 2",
+        coords: [-7.2575, 112.7521],
+        desc: "Contoh titik lokasi tambahan pada peta interaktif."
+      }
+    ];
+
+    const map = L.map("map").setView(locations[0].coords, 6);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+
+    const listEl = document.getElementById("location-list");
+    const infoTextEl = document.getElementById("info-text");
+
+    locations.forEach((loc, idx) => {
+      const marker = L.marker(loc.coords)
+        .addTo(map)
+        .bindPopup("<strong>" + loc.name + "</strong><br>" + loc.desc);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "location-btn";
+      btn.textContent = loc.name;
+
+      const pilih = () => {
+        document.querySelectorAll(".location-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        map.setView(loc.coords, 13);
+        marker.openPopup();
+        infoTextEl.textContent = loc.name + " — " + loc.desc;
+      };
+
+      marker.on("click", pilih);
+      btn.addEventListener("click", pilih);
+
+      const li = document.createElement("li");
+      li.appendChild(btn);
+      listEl.appendChild(li);
+
+      if (idx === 0) {
+        btn.classList.add("active");
+        infoTextEl.textContent = loc.name + " — " + loc.desc;
+      }
+    });
+  </script>
 </body>
 </html>
