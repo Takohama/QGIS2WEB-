@@ -1,4 +1,3 @@
-// Ganti koordinat dan data di bawah ini sesuai tempat yang ingin ditampilkan
 const locations = [
   {
     name: "Titik Contoh 1",
@@ -12,45 +11,62 @@ const locations = [
   }
 ];
 
-const map = L.map("map").setView(locations[0].coords, 6);
-
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19,
-  attribution: "&copy; OpenStreetMap contributors"
-}).addTo(map);
-
+const mapEl = document.getElementById("map");
 const listEl = document.getElementById("location-list");
 const infoTextEl = document.getElementById("info-text");
 
-locations.forEach((loc, index) => {
-  const marker = L.marker(loc.coords)
-    .addTo(map)
-    .bindPopup(`<strong>${loc.name}</strong><br>${loc.desc}`);
+if (mapEl && typeof L !== "undefined") {
+  const map = L.map("map").setView(locations[0].coords, 6);
 
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "location-btn";
-  btn.textContent = loc.name;
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(map);
 
-  const selectLocation = () => {
-    document.querySelectorAll(".location-btn").forEach((el) => {
-      el.classList.remove("active");
+  const buttons = [];
+
+  const focusLocation = (index, zoomLevel = 13) => {
+    const target = locations[index];
+    if (!target) return;
+
+    buttons.forEach((btn, idx) => {
+      btn.classList.toggle("active", idx === index);
     });
-    btn.classList.add("active");
-    map.setView(loc.coords, 13, { animate: true });
-    marker.openPopup();
-    infoTextEl.textContent = `${loc.name} — ${loc.desc}`;
+
+    map.setView(target.coords, zoomLevel, { animate: true });
+    target.marker.openPopup();
+
+    if (infoTextEl) {
+      infoTextEl.textContent = `${target.name} — ${target.desc}`;
+    }
   };
 
-  marker.on("click", selectLocation);
-  btn.addEventListener("click", selectLocation);
+  locations.forEach((loc, index) => {
+    const marker = L.marker(loc.coords)
+      .addTo(map)
+      .bindPopup(`<strong>${loc.name}</strong><br>${loc.desc}`);
 
-  const li = document.createElement("li");
-  li.appendChild(btn);
-  listEl.appendChild(li);
+    loc.marker = marker;
+    marker.on("click", () => focusLocation(index, 13));
 
-  if (index === 0) {
-    btn.classList.add("active");
-    infoTextEl.textContent = `${loc.name} — ${loc.desc}`;
+    if (listEl) {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "location-btn";
+      btn.textContent = loc.name;
+      btn.addEventListener("click", () => focusLocation(index, 13));
+
+      li.appendChild(btn);
+      listEl.appendChild(li);
+      buttons.push(btn);
+    }
+  });
+
+  if (buttons.length > 0) {
+    buttons[0].classList.add("active");
   }
-});
+  if (infoTextEl && locations[0]) {
+    infoTextEl.textContent = `${locations[0].name} — ${locations[0].desc}`;
+  }
+}
