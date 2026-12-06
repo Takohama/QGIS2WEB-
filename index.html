@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebGIS Peta Interaktif</title>
+  <title>WebGIS Peta Satelit UNESA</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div>
-      <h1>WebGIS Peta Lokasi</h1>
-      <p id="subtitle">Peta interaktif berbasis web (HTML, CSS, JS &amp; Leaflet)</p>
+      <h1>WebGIS Peta Lokasi UNESA</h1>
+      <p id="subtitle">Tampilan peta satelit &amp; titik kampus UNESA berbasis Leaflet</p>
     </div>
-    <span class="badge">GitHub Pages Ready</span>
+    <span class="badge">Satellite Mode</span>
   </header>
 
   <main class="layout">
-    <section id="map" aria-label="Peta interaktif"></section>
+    <section id="map" aria-label="Peta satelit interaktif"></section>
     <aside class="sidebar">
       <h2>Daftar Lokasi</h2>
       <ul id="location-list" class="location-list"></ul>
@@ -32,23 +32,40 @@
   <script>
     const locations = [
       {
-        name: "Titik Contoh 1",
-        coords: [-2.6815, 111.6225],
-        desc: "Contoh titik lokasi awal. Ganti koordinat dan deskripsi sesuai kebutuhan proyekmu."
+        name: "UNESA Ketintang",
+        coords: [-7.3154, 112.7289],
+        desc: "Kampus UNESA Ketintang di Surabaya selatan."
       },
       {
-        name: "Titik Contoh 2",
-        coords: [-7.2575, 112.7521],
-        desc: "Contoh titik lokasi tambahan pada peta interaktif."
+        name: "UNESA Lidah Wetan",
+        coords: [-7.3016, 112.6761],
+        desc: "Kampus UNESA Lidah Wetan di Surabaya barat."
       }
     ];
 
-    const map = L.map("map").setView(locations[0].coords, 6);
+    const map = L.map("map").setView([-7.3085, 112.7025], 12);
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const satelliteLayer = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        maxZoom: 19,
+        attribution: "Tiles &copy; Esri"
+      }
+    ).addTo(map);
+
+    const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: "&copy; OpenStreetMap contributors"
-    }).addTo(map);
+    });
+
+    L.control.layers(
+      {
+        "Satelit (Esri)": satelliteLayer,
+        "Peta Jalan (OSM)": osmLayer
+      },
+      null,
+      { position: "topright" }
+    ).addTo(map);
 
     const listEl = document.getElementById("location-list");
     const infoTextEl = document.getElementById("info-text");
@@ -66,7 +83,7 @@
       const pilih = () => {
         document.querySelectorAll(".location-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        map.setView(loc.coords, 13);
+        map.setView(loc.coords, 15);
         marker.openPopup();
         infoTextEl.textContent = loc.name + " — " + loc.desc;
       };
