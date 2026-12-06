@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Peta Interaktif</title>
+
+  <!-- Leaflet CSS (peta interaktif tanpa perlu install lokal) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>WebGIS Peta Lokasi</h1>
+      <p id="subtitle">Peta interaktif berbasis web (HTML, CSS, JS &amp; Leaflet)</p>
+    </div>
+    <span class="badge">GitHub Pages Ready</span>
+  </header>
+
+  <main class="layout">
+    <section id="map" aria-label="Peta interaktif"></section>
+
+    <aside class="sidebar">
+      <h2>Daftar Lokasi</h2>
+      <ul id="location-list" class="location-list"></ul>
+
+      <div id="info-card" class="info-card">
+        <h3>Detail Lokasi</h3>
+        <p id="info-text">Klik marker di peta atau pilih salah satu item di daftar.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
