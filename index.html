@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebGIS Peta Satelit UNESA</title>
+  <title>WebGIS Peta Satelit UNESA &amp; PTN Surabaya</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -11,7 +11,7 @@
   <header class="topbar">
     <div>
       <h1>WebGIS Peta Lokasi UNESA</h1>
-      <p id="subtitle">Tampilan peta satelit &amp; titik kampus UNESA berbasis Leaflet</p>
+      <p id="subtitle">Tampilan peta satelit &amp; titik kampus di Surabaya berbasis Leaflet</p>
     </div>
     <span class="badge">Satellite Mode</span>
   </header>
@@ -34,16 +34,51 @@
       {
         name: "UNESA Ketintang",
         coords: [-7.3154, 112.7289],
-        desc: "Kampus UNESA Ketintang di Surabaya selatan."
+        desc: "Kampus UNESA Ketintang, Surabaya."
       },
       {
         name: "UNESA Lidah Wetan",
         coords: [-7.3016, 112.6761],
-        desc: "Kampus UNESA Lidah Wetan di Surabaya barat."
+        desc: "Kampus UNESA Lidah Wetan, Surabaya."
+      },
+      {
+        name: "ITS Manyar",
+        coords: [-7.2914, 112.7618],
+        desc: "Kampus ITS Manyar, Surabaya."
+      },
+      {
+        name: "ITS Sukolilo",
+        coords: [-7.2824, 112.7949],
+        desc: "Kampus ITS Sukolilo, Surabaya."
+      },
+      {
+        name: "UIN Sunan Ampel",
+        coords: [-7.3347, 112.7359],
+        desc: "Kampus UIN Sunan Ampel Surabaya."
+      },
+      {
+        name: "UNAIR A",
+        coords: [-7.2654, 112.7586],
+        desc: "Kampus UNAIR Kampus A, Surabaya."
+      },
+      {
+        name: "UNAIR B",
+        coords: [-7.2704, 112.7582],
+        desc: "Kampus UNAIR Kampus B, Surabaya."
+      },
+      {
+        name: "UNAIR C",
+        coords: [-7.2673, 112.7845],
+        desc: "Kampus UNAIR Kampus C, Surabaya."
+      },
+      {
+        name: "UPNV Jatim",
+        coords: [-7.3335, 112.7884],
+        desc: "Kampus UPN Veteran Jawa Timur, Surabaya."
       }
     ];
 
-    const map = L.map("map").setView([-7.3085, 112.7025], 12);
+    const map = L.map("map").setView([-7.302, 112.745], 12);
 
     const satelliteLayer = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
